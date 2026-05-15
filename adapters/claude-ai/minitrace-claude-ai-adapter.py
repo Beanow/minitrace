@@ -434,6 +434,7 @@ def convert_conversation(conv):
                         i += 1
 
             content_text = "\n".join(text_parts) if text_parts else (text_field or "")
+            content_type = "text" if content_text else None
 
             turns.append(build_turn(
                 index=turn_index,
@@ -441,6 +442,7 @@ def convert_conversation(conv):
                 role="assistant",
                 source="model",
                 content=content_text,
+                content_type=content_type,
                 tool_calls_in_turn=turn_tool_ids,
                 input_channel=None,
             ))
